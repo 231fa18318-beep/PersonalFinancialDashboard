@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Finance Dashboard - WORKING CHARTS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="top-nav">
+            <h1>💼 Finance Pro</h1>
+            <div class="sync-status">
+                <span class="status-dot connected"></span>
+                <span>Last sync: <span id="lastSync">2:47 PM</span></span>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-content">
+                    <h3>Net Worth</h3>
+                    <div class="kpi-value">$<span id="netWorth">0</span></div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🏦</div>
+                <div class="kpi-content">
+                    <h3>Bank Balance</h3>
+                    <div class="kpi-value">$<span id="bankBalance">0</span></div>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">📈</div>
+                <div class="kpi-content">
+                    <h3>Investments</h3>
+                    <div class="kpi-value">$<span id="investmentTotal">0</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Add + Form -->
+        <section class="input-section">
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="quickAdd('salary', 5000, 'income', 'checking')">💰 Salary $5K</button>
+                <button class="quick-btn" onclick="quickAdd('food', 75, 'expense', 'checking')">🍕 Groceries $75</button>
+                <button class="quick-btn" onclick="quickAdd('stocks', 1000, 'investment', 'investment')">📈 Invest $1K</button>
+            </div>
+            <form id="transactionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                            <option value="investment">Investment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category">
+                            <option value="salary">Salary</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="stocks">Stocks</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label>Amount ($)</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Account</label>
+                        <select id="account">
+                            <option value="checking">Checking</option>
+                            <option value="savings">Savings</option>
+                            <option value="investment">Investment</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">➕ Add Transaction</button>
+            </form>
+        </section>
+
+        <!-- WORKING CHARTS -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h3>🏦 Account Balance</h3>
+                <canvas id="accountChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>🎯 Budget vs Actual</h3>
+                <canvas id="budgetChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>📈 Net Worth Trend</h3>
+                <canvas id="netWorthChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>📊 Spending Breakdown</h3>
+                <canvas id="spendingChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Budget Tracker -->
+        <section class="budget-tracker">
+            <h3>🎯 Monthly Budgets</h3>
+            <div class="budget-list" id="budgetList"></div>
+        </section>
+
+        <!-- Transactions -->
+        <section class="transactions-section">
+            <h3>📋 Recent Activity (<span id="recordCount">0</span>)</h3>
+            <div class="transactions-list" id="transactionsList"></div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
